@@ -77,4 +77,6 @@ commit; nf-core lint fails until every test has its snapshot.
 - Some resource labels are not nf-core's (`process_gpu`, `process_visualize`, `process_single_memory`): nf-core lint
   warns about them.
 - `environment.yml` installs the images' packages with pip; the images themselves are built from `containers/`.
-- The package locks in `containers/` were recovered from the 1.5.0 images, while the modules run the 1.5.3 images.
+- The package locks in `containers/` list what each 1.5.3 image installs on top of its base image. The sorters
+  themselves (Kilosort 2.5 with MATLAB, Kilosort 4, DARTsort, and their torch/CUDA) come from those base images
+  and are not in `environment.yml`: run the sorter modules with a container, not conda.

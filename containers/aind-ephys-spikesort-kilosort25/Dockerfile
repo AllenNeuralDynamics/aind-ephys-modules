@@ -3,9 +3,9 @@
 # aind-ephys-spikesort-kilosort25: Kilosort 2.5 spike sorting (compiled MATLAB, GPU) -- KILOSORT25_SPIKESORT
 #
 # Build (context = this directory):
-#   docker build --platform linux/amd64 -t ghcr.io/allenneuraldynamics/aind-ephys-spikesort-kilosort25:<tag> modules/local/kilosort25
+#   docker build --platform linux/amd64 -t ghcr.io/allenneuraldynamics/aind-ephys-spikesort-kilosort25:<tag> containers/aind-ephys-spikesort-kilosort25
 #
-# spikeinterface/kilosort2_5-compiled-base:latest, pinned to the digest the published 1.5.0 image was built on
+# spikeinterface/kilosort2_5-compiled-base:latest, pinned to the digest the published 1.5.3 image was built on
 FROM spikeinterface/kilosort2_5-compiled-base:latest@sha256:09f74d35fe2b552d30f273b14bea2ec50fe3774d3ba0b2a0a04a946f3ec311bf
 
 ARG DEBIAN_FRONTEND=noninteractive
@@ -17,16 +17,16 @@ ARG DEBIAN_FRONTEND=noninteractive
 #    environment.yml is the exact lock: install its pip section as-is
 USER root
 COPY environment.yml /tmp/environment.yml
-RUN pip install pip==26.2.2 \
+RUN pip install pip==26.3 \
     && awk '/^ *- pip:/{p=1; next} p && /^ *- /{sub(/^ *- /, ""); print}' /tmp/environment.yml > /tmp/requirements.txt \
     && pip install --no-deps -r /tmp/requirements.txt \
     && rm /tmp/requirements.txt /tmp/environment.yml
 
-# 2. Redirect numba's JIT cache to a writable location (see modules/local/ephys/Dockerfile for context).
+# 2. Redirect numba's JIT cache to a writable location (see containers/aind-ephys-pipeline-base/Dockerfile for context).
 ENV NUMBA_CACHE_DIR=/tmp/numba_cache
 
 # 3. Ensure appuser owns their home directory and make it writable by any UID
-#    (see modules/local/ephys/Dockerfile for context), then switch to non-root user.
+#    (see containers/aind-ephys-pipeline-base/Dockerfile for context), then switch to non-root user.
 RUN chown -R appuser:appuser /home/appuser && chmod 777 /home/appuser
 ENV HOME=/home/appuser
 WORKDIR /home/appuser

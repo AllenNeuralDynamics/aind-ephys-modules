@@ -4,9 +4,9 @@
 # postprocessing, curation, visualization, results collection, QC and provenance
 #
 # Build (context = this directory):
-#   docker build --platform linux/amd64 -t ghcr.io/allenneuraldynamics/aind-ephys-pipeline-base:<tag> modules/local/ephys
+#   docker build --platform linux/amd64 -t ghcr.io/allenneuraldynamics/aind-ephys-pipeline-base:<tag> containers/aind-ephys-pipeline-base
 #
-# continuumio/miniconda3:23.9.0-0, pinned to the digest the published 1.5.0 image was built on
+# continuumio/miniconda3:23.9.0-0, pinned to the digest the published 1.5.3 image was built on
 FROM continuumio/miniconda3:23.9.0-0@sha256:db9f536d96d49fe21b5f4ac3252781bb0d2a3b58dab2d8e44343b85014366f00
 
 ARG DEBIAN_FRONTEND=noninteractive
@@ -40,7 +40,7 @@ RUN apt-get install -y fonts-freefont-ttf
 #    environment.yml is the exact lock: install its pip section as-is. It includes CPU-only torch
 #    (+cpu, from the PyTorch CPU index): no process in this image uses the GPU (saves ~4GB of CUDA libraries).
 COPY environment.yml /tmp/environment.yml
-RUN pip install pip==26.2.2 \
+RUN pip install pip==26.3 \
     && awk '/^ *- pip:/{p=1; next} p && /^ *- /{sub(/^ *- /, ""); print}' /tmp/environment.yml > /tmp/requirements.txt \
     && pip install --no-deps -r /tmp/requirements.txt \
     && rm /tmp/requirements.txt /tmp/environment.yml
