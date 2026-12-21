@@ -1,0 +1,125 @@
+# Lint every module and subworkflow, and run their nf-test tests (stub tests) in their images.
+#
+# A test without a snapshot creates one on the runner and passes: the new snapshots are uploaded as the artifact
+# `snapshots-<image>`; download it and commit the .snap files (nf-core lint fails until every test has one).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NXF_VER: "26.10.4"
+  NF_TEST_VER: "0.9.5"
+  NF_CORE_VER: "4.2.2"
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: nf-core/setup-nextflow@v2
+        with:
+          version: ${{ env.NXF_VER }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install nf-core tools
+        run: pip install "nf-core==${NF_CORE_VER}"
+
+      - name: Nextflow lint
+        run: nextflow lint modules subworkflows
+
+      - name: nf-core lint (modules)
+        # the images are on ghcr.io
+        run: nf-core modules lint --all --registry ghcr.io --plain-text
+
+      - name: nf-core lint (subworkflows)
+        run: nf-core subworkflows lint --all --plain-text
+
+  nf-test:
+    name: nf-test (${{ matrix.image }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: aind-ephys-pipeline-base
+            paths: modules/aind/ephys modules/aind/spykingcircus2 modules/aind/lupin subworkflows/aind/spikesort
+          - image: aind-ephys-pipeline-nwb
+            paths: modules/aind/nwb
+          - image: aind-ephys-spikesort-kilosort25
+            paths: modules/aind/kilosort25
+          - image: aind-ephys-spikesort-kilosort4
+            paths: modules/aind/kilosort4
+          - image: aind-ephys-spikesort-dartsort
+            paths: modules/aind/dartsort
+    steps:
+      - uses: actions/checkout@v4
+
+      # the sorter images are large (DARTsort: about 15 GB)
+      - name: Free up disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /opt/ghc /usr/share/dotnet /opt/hostedtoolcache
+          docker system prune -af
+          df -h /
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: nf-core/setup-nextflow@v2
+        with:
+          version: ${{ env.NXF_VER }}
+
+      - name: Install nf-test
+        run: |
+          mkdir -p "$RUNNER_TEMP/nf-test"
+          curl -fsSL "https://github.com/askimed/nf-test/releases/download/v${NF_TEST_VER}/nf-test-${NF_TEST_VER}.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP/nf-test"
+          echo "$RUNNER_TEMP/nf-test" >> "$GITHUB_PATH"
+
+      # the image tags the modules pin (their `container` directive)
+      - name: Pull images
+        run: |
+          IMAGES=$(grep -rhoE --include=main.nf "container \"ghcr.io/allenneuraldynamics/${{ matrix.image }}:[^\"]+" ${{ matrix.paths }} | sed 's/^container "//' | sort -u)
+          [[ -n "$IMAGES" ]] || { echo "::error::No module in ${{ matrix.paths }} uses ${{ matrix.image }}"; exit 1; }
+          for image in $IMAGES; do docker pull --platform linux/amd64 "$image"; done
+          docker image prune -f
+          df -h /
+
+      - name: Run nf-test
+        run: nf-test test --profile docker ${{ matrix.paths }}
+
+      - name: Find new snapshots
+        id: snapshots
+        if: always()
+        run: |
+          NEW=$(git ls-files --others --modified --exclude-standard -- '*.snap')
+          if [[ -n "$NEW" ]]; then
+            echo "::warning::New or changed snapshots (commit them): $(echo $NEW)"
+            { echo "files<<EOF"; echo "$NEW"; echo "EOF"; } >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload new snapshots
+        if: always() && steps.snapshots.outputs.files != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: snapshots-${{ matrix.image }}
+          path: ${{ steps.snapshots.outputs.files }}
