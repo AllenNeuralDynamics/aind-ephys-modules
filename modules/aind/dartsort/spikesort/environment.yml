@@ -1,11 +1,8 @@
 ---
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/environment-schema.json
-# The packages of the aind-ephys-spikesort-dartsort image, from containers/aind-ephys-spikesort-dartsort/environment.yml (the exact lock, with its package index)
-# aind-ephys-spikesort-dartsort
-# Exact package lock of ghcr.io/allenneuraldynamics/aind-ephys-spikesort-dartsort:1.5.3,
-# recovered from the published image's layers (every distribution its own layers installed
-# on top of the pinned base image). The Dockerfile next to this file installs the pip
-# section below as-is (pip install --no-deps). DARTsort, torch and the CUDA wheels come from the base image.
+# The Python packages ghcr.io/allenneuraldynamics/aind-ephys-spikesort-dartsort:1.5.3 installs on top of its base image,
+# spikeinterface/dartsort-base:0.5.34_cuda-12.9.2 (DARTsort, torch, CUDA), as listed by the published image (pip list of the image minus its base).
+# The image is built from environment/ in aind-ephys-pipeline (see TODO.md).
 channels:
   - conda-forge
 dependencies:

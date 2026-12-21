@@ -46,7 +46,7 @@ jobs:
         run: nextflow lint modules subworkflows
 
       - name: nf-core lint (modules)
-        # the images are on ghcr.io (containers/)
+        # the images are on ghcr.io
         run: nf-core modules lint --all --registry ghcr.io --plain-text
 
       - name: nf-core lint (subworkflows)

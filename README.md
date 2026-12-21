@@ -29,8 +29,8 @@ Each module is a folder `modules/aind/<tool>/<step>/`:
 - `meta.yml`: the inputs, outputs and tools;
 - `tests/main.nf.test`: nf-test tests.
 
-`containers/<image>/` holds the Dockerfile and the exact package lock of each image
-(`ghcr.io/allenneuraldynamics/<image>`). The modules pin the 1.5.3 images.
+The modules pin the 1.5.3 images (`ghcr.io/allenneuraldynamics/<image>`), built from `environment/` in
+[aind-ephys-pipeline](https://github.com/AllenNeuralDynamics/aind-ephys-pipeline) (see [TODO.md](TODO.md)).
 
 ## Using the modules in a pipeline
 
@@ -76,7 +76,6 @@ commit; nf-core lint fails until every test has its snapshot.
 - The images are on `ghcr.io`: lint them with `--registry ghcr.io`.
 - Some resource labels are not nf-core's (`process_gpu`, `process_visualize`, `process_single_memory`): nf-core lint
   warns about them.
-- `environment.yml` installs the images' packages with pip; the images themselves are built from `containers/`.
-- The package locks in `containers/` list what each 1.5.3 image installs on top of its base image. The sorters
-  themselves (Kilosort 2.5 with MATLAB, Kilosort 4, DARTsort, and their torch/CUDA) come from those base images
-  and are not in `environment.yml`: run the sorter modules with a container, not conda.
+- `environment.yml` installs with pip what each 1.5.3 image adds on top of its base image; the images are not built
+  from it. The sorters themselves (Kilosort 2.5 with MATLAB, Kilosort 4, DARTsort, and their torch/CUDA) come from
+  those base images and are not in `environment.yml`: run the sorter modules with a container, not conda.

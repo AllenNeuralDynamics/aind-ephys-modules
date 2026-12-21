@@ -1,13 +1,9 @@
 ---
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/environment-schema.json
-# The packages of the aind-ephys-pipeline-base image, from containers/aind-ephys-pipeline-base/environment.yml (the exact lock, with its package index)
-# aind-ephys-pipeline-base
-# Exact package lock of ghcr.io/allenneuraldynamics/aind-ephys-pipeline-base:1.5.3,
-# recovered from the published image's layers (every distribution its own layers installed
-# on top of the pinned base image). The Dockerfile next to this file installs the pip
-# section below as-is (pip install --no-deps), after pip==26.3.
-# Added to the published image: mtscomp (reader of compressed SpikeGLX .cbin data, used by SpikeInterface
-# when an input needs it; it needs only numpy, pinned below, and tqdm, provided by the base image).
+# The Python packages ghcr.io/allenneuraldynamics/aind-ephys-pipeline-base:1.5.3 installs on top of its base image,
+# continuumio/miniconda3:23.9.0-0, as listed by the published image (pip list of the image minus its base).
+# The image is built from environment/ in aind-ephys-pipeline (see TODO.md).
+# Also mtscomp (reader of compressed SpikeGLX .cbin data), which the published image lacks.
 channels:
   - conda-forge
 dependencies:

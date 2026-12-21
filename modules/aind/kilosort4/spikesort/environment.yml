@@ -1,12 +1,8 @@
 ---
 # yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/environment-schema.json
-# The packages of the aind-ephys-spikesort-kilosort4 image, from containers/aind-ephys-spikesort-kilosort4/environment.yml (the exact lock, with its package index)
-# aind-ephys-spikesort-kilosort4
-# Exact package lock of ghcr.io/allenneuraldynamics/aind-ephys-spikesort-kilosort4:1.5.3,
-# recovered from the published image's layers (every distribution its own layers installed
-# on top of the pinned base image). The Dockerfile next to this file installs the pip
-# section below as-is (pip install --no-deps), after pip==26.3. Kilosort 4, torch and the CUDA wheels
-# come from the base image.
+# The Python packages ghcr.io/allenneuraldynamics/aind-ephys-spikesort-kilosort4:1.5.3 installs on top of its base image,
+# spikeinterface/kilosort4-base:4.1.7_cuda-12.0.0 (Kilosort 4, torch, CUDA), as listed by the published image (pip list of the image minus its base).
+# The image is built from environment/ in aind-ephys-pipeline (see TODO.md).
 channels:
   - conda-forge
 dependencies:
