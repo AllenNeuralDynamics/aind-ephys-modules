@@ -19,6 +19,7 @@ input:
         type: map
         description: |
           Groovy Map containing the job's information, e.g. `[ id:'<recording name>' ]`
+          `acquisition` (optional, default `id`): the session's acquisition name in the log-schema records
     - postprocessed:
         type: string
         description: |
@@ -27,7 +28,7 @@ input:
   - step_params:
       type: string
       description: |
-        JSON text of the step's parameters (`global_job_kwargs` and `curation`), written to params.json in the task
+        JSON text of the step's parameters (`global_job_kwargs`, `logging` and `curation`), written to params.json in the task
 output:
   curated:
     - - meta:

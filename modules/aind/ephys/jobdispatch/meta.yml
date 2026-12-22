@@ -19,6 +19,7 @@ input:
         type: map
         description: |
           Groovy Map containing the sample sheet row's information, e.g. `[ id:'<row id>' ]`
+          `acquisition` (optional, default `id`): the session's acquisition name in the log-schema records
     - input_type:
         type: string
         description: "The session's input type: aind, spikeglx, openephys, nwb or spikeinterface"
@@ -46,7 +47,7 @@ input:
   - step_params:
       type: string
       description: |
-        JSON text of the step's parameters (`global_job_kwargs` and `job_dispatch`), written to params.json in the task
+        JSON text of the step's parameters (`global_job_kwargs`, `logging` and `job_dispatch`), written to params.json in the task
 output:
   jobs:
     - - meta:

@@ -19,6 +19,7 @@ input:
         type: map
         description: |
           Groovy Map containing the stream's information, e.g. `[ id:'<stream name>' ]`
+          `acquisition` (optional, default `id`): the session's acquisition name in the log-schema records
     - jobs:
         type: file
         description: The job descriptions written by EPHYS_JOBDISPATCH (job_<recording>.json), one per segment and shank of the stream
@@ -30,7 +31,7 @@ input:
   - step_params:
       type: string
       description: |
-        JSON text of the step's parameters (`global_job_kwargs` and `nwb_ecephys`), written to params.json in the task
+        JSON text of the step's parameters (`global_job_kwargs`, `logging` and `nwb_ecephys`), written to params.json in the task
 output:
   lfp:
     - - meta:

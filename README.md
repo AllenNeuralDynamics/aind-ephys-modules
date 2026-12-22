@@ -23,8 +23,8 @@ with the organisation name `aind`, so pipelines install and update them with nf-
 Each module is a folder `modules/aind/<tool>/<step>/`:
 
 - `main.nf`: the process;
-- `resources/usr/bin/`: the step's Python script and the helpers it imports (e.g. `exit_codes.py`), run as module
-  binaries;
+- `resources/usr/bin/`: the step's Python script and the helpers it imports (e.g. `utils.py`, the logging setup and
+  exit codes), run as module binaries;
 - `environment.yml`: the packages of the step's image, for Conda;
 - `meta.yml`: the inputs, outputs and tools;
 - `tests/main.nf.test`: nf-test tests.
