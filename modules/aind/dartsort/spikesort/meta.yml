@@ -28,7 +28,6 @@ input:
         type: map
         description: |
           Groovy Map containing the job's information, e.g. `[ id:'<recording name>' ]`
-          `acquisition` (optional, default `id`): the session's acquisition name in the log-schema records
     - preprocessed:
         type: file
         description: The preprocessed recording written by EPHYS_PREPROCESSING (folder and JSON description)

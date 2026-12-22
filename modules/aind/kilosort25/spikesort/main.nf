@@ -37,7 +37,6 @@ PARAMS_EOF
     echo "[${task.tag}] running spikesort_kilosort25.py..."
     spikesort_kilosort25.py \\
         --params params.json \\
-        --acquisition-name '${meta.acquisition ?: meta.id}' \\
         --preprocessed ${preprocessed} \\
         ${binary_arg} \\
         --n-jobs ${task.cpus} \\

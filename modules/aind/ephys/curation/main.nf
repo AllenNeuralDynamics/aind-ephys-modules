@@ -40,7 +40,6 @@ PARAMS_EOF
     echo "[${task.tag}] running curation.py..."
     curation.py \\
         --params params.json \\
-        --acquisition-name '${meta.acquisition ?: meta.id}' \\
         --postprocessed '${postprocessed}' \\
         --n-jobs ${task.cpus} \\
         --pipeline-url ${workflow.manifest.homePage} \\

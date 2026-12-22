@@ -35,7 +35,6 @@ PARAMS_EOF
     echo "[${task.tag}] running nwb_lfp.py..."
     nwb_lfp.py \\
         --params params.json \\
-        --acquisition-name '${meta.acquisition ?: meta.id}' \\
         --job ${jobs} \\
         --n-jobs ${task.cpus} \\
         ${args}

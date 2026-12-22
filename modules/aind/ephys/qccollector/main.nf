@@ -34,7 +34,6 @@ PARAMS_EOF
     echo "[${task.tag}] running quality_control_collector.py..."
     quality_control_collector.py \\
         --params params.json \\
-        --acquisition-name '${meta.acquisition ?: meta.id}' \\
         --qc-json ${qc_json} \\
         --qc-figures ${qc_figures} \\
         ${args}

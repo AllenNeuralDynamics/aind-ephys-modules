@@ -38,7 +38,6 @@ PARAMS_EOF
     echo "[${task.tag}] running postprocessing.py..."
     postprocessing.py \\
         --params params.json \\
-        --acquisition-name '${meta.acquisition ?: meta.id}' \\
         --session ecephys_session \\
         --job ${job} \\
         --preprocessed ${preprocessed} \\

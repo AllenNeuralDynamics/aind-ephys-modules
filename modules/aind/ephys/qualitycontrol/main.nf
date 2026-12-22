@@ -44,7 +44,6 @@ PARAMS_EOF
     echo "[${task.tag}] running quality_control.py..."
     quality_control.py \\
         --params params.json \\
-        --acquisition-name '${meta.acquisition ?: meta.id}' \\
         --session ecephys_session \\
         --data ecephys_data \\
         --job ${job} \\

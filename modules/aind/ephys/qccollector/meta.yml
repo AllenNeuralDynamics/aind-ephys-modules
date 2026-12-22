@@ -19,7 +19,6 @@ input:
         type: map
         description: |
           Groovy Map containing the sample sheet row's information, e.g. `[ id:'<row id>' ]`
-          `acquisition` (optional, default `id`): the session's acquisition name in the log-schema records
     - qc_json:
         type: file
         description: The row's quality control results, one per recording, from EPHYS_QUALITYCONTROL

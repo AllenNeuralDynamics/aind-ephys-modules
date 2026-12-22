@@ -50,11 +50,21 @@ A pipeline that uses them needs:
 - **The resource labels** the modules use: `process_single`, `process_single_memory`, `process_low`, `process_medium`,
   `process_high`, `process_visualize` and `process_gpu` (GPU sorters).
 - **Each step's parameters as JSON text**, the `step_params` input: the step's sections of the pipeline parameters
-  (and `global_job_kwargs`), which the module writes to `params.json` for its script.
+  (and `global_job_kwargs` and `logging`), which the module writes to `params.json` for its script.
 - Optionally, the `data_process` topic (each step's AIND data process record, gathered by `EPHYS_METADATA`) and the
   `versions` topic.
 
-Extra options for a step's script can be passed with `ext.args`.
+Extra options for a step's script can be passed with `ext.args`. Every script takes `--acquisition-name`, the
+session's name in its log-schema records (`logging.package: log-schema`); without it, `logging.acquisition_name`, else
+`unknown`. nf-core modules can't read custom `meta` keys, so pass it from the pipeline's config, e.g.:
+
+```groovy
+process {
+    withName: 'EPHYS_.*|NWB_.*|.*_SPIKESORT' {
+        ext.args = { "--acquisition-name '${meta.acquisition}'" }
+    }
+}
+```
 
 ## Tests and CI
 

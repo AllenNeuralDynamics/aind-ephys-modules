@@ -43,7 +43,6 @@ PARAMS_EOF
     echo "[${task.tag}] running visualization.py..."
     visualization.py \\
         --params params.json \\
-        --acquisition-name '${meta.acquisition ?: meta.id}' \\
         --session ecephys_session \\
         ${job_arg} \\
         ${preprocessed_arg} \\
